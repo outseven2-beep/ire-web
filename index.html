@@ -1418,7 +1418,7 @@
       cartTrigger.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     }
-    cartTrigger.addEventListener('click', openCart);
+    cartTrigger.addEventListener('click', (e) => { console.log('cartTrigger click'); openCart(); });
     checkoutBtn.addEventListener('click', (e) => { console.log('Checkout click', { disabled: checkoutBtn.disabled, subtotal: getSubtotal(), min: CONFIG.MIN_PURCHASE }); if (!checkoutBtn.disabled) openModal(); });
     cartClose.addEventListener('click', closeCart);
     cartOverlay.addEventListener('click', closeCart);
