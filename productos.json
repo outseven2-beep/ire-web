@@ -1,0 +1,677 @@
+{
+  "version": "1.0",
+  "source": "https://usaimport.com.ar/",
+  "synced_at": "2026-12-15T14:30:00-03:00",
+  "categories": [
+    "Alimentos",
+    "Bebidas",
+    "Limpieza",
+    "Cuidado Personal",
+    "Hogar",
+    "Mascotas",
+    "Bebés",
+    "Snacks"
+  ],
+  "products": [
+    {
+      "id": "ALM-001",
+      "name": "Mantequilla de Maní Skippy Creamy 468g",
+      "category": "Alimentos",
+      "base_price": 8500,
+      "image": "https://usaimport.com.ar/images/skippy-creamy-468g.jpg",
+      "stock": 24,
+      "unit": "unidad",
+      "description": "Mantequilla de maní cremosa, sin conservantes artificiales"
+    },
+    {
+      "id": "ALM-002",
+      "name": "Mantequilla de Maní Skippy Chunky 468g",
+      "category": "Alimentos",
+      "base_price": 8500,
+      "image": "https://usaimport.com.ar/images/skippy-chunky-468g.jpg",
+      "stock": 18,
+      "unit": "unidad",
+      "description": "Mantequilla de maní con trozos crocantes"
+    },
+    {
+      "id": "ALM-003",
+      "name": "Salsa de Tomate Hunt's Tradicional 680g",
+      "category": "Alimentos",
+      "base_price": 3200,
+      "image": "https://usaimport.com.ar/images/hunts-tomato-680g.jpg",
+      "stock": 45,
+      "unit": "unidad",
+      "description": "Salsa de tomate 100% natural, sin azúcar añadida"
+    },
+    {
+      "id": "ALM-004",
+      "name": "Mayonesa Hellmann's Real 710ml",
+      "category": "Alimentos",
+      "base_price": 5800,
+      "image": "https://usaimport.com.ar/images/hellmanns-real-710ml.jpg",
+      "stock": 30,
+      "unit": "unidad",
+      "description": "Mayonesa real con huevo, aceite y vinagre"
+    },
+    {
+      "id": "ALM-005",
+      "name": "Ketchup Heinz Tomato 570g",
+      "category": "Alimentos",
+      "base_price": 4200,
+      "image": "https://usaimport.com.ar/images/heinz-ketchup-570g.jpg",
+      "stock": 40,
+      "unit": "unidad",
+      "description": "Ketchup clásico de tomate maduro"
+    },
+    {
+      "id": "ALM-006",
+      "name": "Mostaza Dijon Grey Poupon 226g",
+      "category": "Alimentos",
+      "base_price": 3800,
+      "image": "https://usaimport.com.ar/images/grey-poupon-dijon-226g.jpg",
+      "stock": 22,
+      "unit": "unidad",
+      "description": "Mostaza de Dijon auténtica francesa"
+    },
+    {
+      "id": "ALM-007",
+      "name": "Aceite de Oliva Bertolli Extra Virgen 500ml",
+      "category": "Alimentos",
+      "base_price": 12500,
+      "image": "https://usaimport.com.ar/images/bertolli-evoo-500ml.jpg",
+      "stock": 15,
+      "unit": "unidad",
+      "description": "Aceite de oliva extra virgen primera presión en frío"
+    },
+    {
+      "id": "ALM-008",
+      "name": "Vinagre Balsámico Modena Colavita 250ml",
+      "category": "Alimentos",
+      "base_price": 4800,
+      "image": "https://usaimport.com.ar/images/colavita-balsamic-250ml.jpg",
+      "stock": 18,
+      "unit": "unidad",
+      "description": "Vinagre balsámico de Módena IGP"
+    },
+    {
+      "id": "ALM-009",
+      "name": "Cereal Kellogg's Frosted Flakes 680g",
+      "category": "Alimentos",
+      "base_price": 7200,
+      "image": "https://usaimport.com.ar/images/kelloggs-frosted-680g.jpg",
+      "stock": 25,
+      "unit": "unidad",
+      "description": "Copos de maíz glaseados con azúcar"
+    },
+    {
+      "id": "ALM-010",
+      "name": "Cereal Kellogg's Froot Loops 525g",
+      "category": "Alimentos",
+      "base_price": 7200,
+      "image": "https://usaimport.com.ar/images/kelloggs-froot-loops-525g.jpg",
+      "stock": 20,
+      "unit": "unidad",
+      "description": "Aros de cereal multicolor con sabor a frutas"
+    },
+    {
+      "id": "ALM-011",
+      "name": "Avena Quaker Instantánea 1kg",
+      "category": "Alimentos",
+      "base_price": 4500,
+      "image": "https://usaimport.com.ar/images/quaker-oats-1kg.jpg",
+      "stock": 35,
+      "unit": "unidad",
+      "description": "Avena 100% grano entero, lista en 1 minuto"
+    },
+    {
+      "id": "ALM-012",
+      "name": "Miel Orgánica Nature Nate's 454g",
+      "category": "Alimentos",
+      "base_price": 9800,
+      "image": "https://usaimport.com.ar/images/nature-nates-honey-454g.jpg",
+      "stock": 12,
+      "unit": "unidad",
+      "description": "Miel cruda sin filtrar, certificada orgánica"
+    },
+    {
+      "id": "BEB-001",
+      "name": "Coca-Cola Original 2L",
+      "category": "Bebidas",
+      "base_price": 2800,
+      "image": "https://usaimport.com.ar/images/coca-cola-2l.jpg",
+      "stock": 60,
+      "unit": "unidad",
+      "description": "Refresco de cola original"
+    },
+    {
+      "id": "BEB-002",
+      "name": "Sprite Zero Azúcar 2L",
+      "category": "Bebidas",
+      "base_price": 2800,
+      "image": "https://usaimport.com.ar/images/sprite-zero-2l.jpg",
+      "stock": 55,
+      "unit": "unidad",
+      "description": "Refresco lima-limón sin azúcar"
+    },
+    {
+      "id": "BEB-003",
+      "name": "Fanta Naranja 2L",
+      "category": "Bebidas",
+      "base_price": 2800,
+      "image": "https://usaimport.com.ar/images/fanta-naranja-2l.jpg",
+      "stock": 50,
+      "unit": "unidad",
+      "description": "Refresco sabor naranja"
+    },
+    {
+      "id": "BEB-004",
+      "name": "Gatorade Fruit Punch 828ml x6",
+      "category": "Bebidas",
+      "base_price": 9500,
+      "image": "https://usaimport.com.ar/images/gatorade-fruit-punch-6pack.jpg",
+      "stock": 25,
+      "unit": "pack",
+      "description": "Bebida isotónica sabor fruit punch, pack 6 unidades"
+    },
+    {
+      "id": "BEB-005",
+      "name": "Gatorade Limón 828ml x6",
+      "category": "Bebidas",
+      "base_price": 9500,
+      "image": "https://usaimport.com.ar/images/gatorade-limon-6pack.jpg",
+      "stock": 28,
+      "unit": "pack",
+      "description": "Bebida isotónica sabor limón, pack 6 unidades"
+    },
+    {
+      "id": "BEB-006",
+      "name": "Agua Dasani 600ml x24",
+      "category": "Bebidas",
+      "base_price": 7200,
+      "image": "https://usaimport.com.ar/images/dasani-600ml-24pack.jpg",
+      "stock": 40,
+      "unit": "pack",
+      "description": "Agua purificada con minerales, pack 24 botellas"
+    },
+    {
+      "id": "BEB-007",
+      "name": "Jugo Minute Maid Naranja 1.75L",
+      "category": "Bebidas",
+      "base_price": 4200,
+      "image": "https://usaimport.com.ar/images/minute-maid-orange-175l.jpg",
+      "stock": 30,
+      "unit": "unidad",
+      "description": "Jugo de naranja 100% natural, sin azúcar añadida"
+    },
+    {
+      "id": "BEB-008",
+      "name": "Jugo Minute Maid Manzana 1.75L",
+      "category": "Bebidas",
+      "base_price": 4200,
+      "image": "https://usaimport.com.ar/images/minute-maid-apple-175l.jpg",
+      "stock": 25,
+      "unit": "unidad",
+      "description": "Jugo de manzana 100% natural"
+    },
+    {
+      "id": "BEB-009",
+      "name": "Monster Energy Original 473ml x12",
+      "category": "Bebidas",
+      "base_price": 28500,
+      "image": "https://usaimport.com.ar/images/monster-original-12pack.jpg",
+      "stock": 15,
+      "unit": "pack",
+      "description": "Bebida energética original, pack 12 latas"
+    },
+    {
+      "id": "BEB-010",
+      "name": "Red Bull Energy Drink 250ml x12",
+      "category": "Bebidas",
+      "base_price": 32000,
+      "image": "https://usaimport.com.ar/images/red-bull-250ml-12pack.jpg",
+      "stock": 12,
+      "unit": "pack",
+      "description": "Bebida energética premium, pack 12 latas"
+    },
+    {
+      "id": "LIM-001",
+      "name": "Detergente Líquido Tide Original 2.8L",
+      "category": "Limpieza",
+      "base_price": 14500,
+      "image": "https://usaimport.com.ar/images/tide-original-28l.jpg",
+      "stock": 20,
+      "unit": "unidad",
+      "description": "Detergente líquido para ropa, 94 cargas"
+    },
+    {
+      "id": "LIM-002",
+      "name": "Detergente Líquido Tide Free & Gentle 2.8L",
+      "category": "Limpieza",
+      "base_price": 15200,
+      "image": "https://usaimport.com.ar/images/tide-free-gentle-28l.jpg",
+      "stock": 18,
+      "unit": "unidad",
+      "description": "Detergente hipoalergénico sin perfumes ni colorantes"
+    },
+    {
+      "id": "LIM-003",
+      "name": "Suavizante Downy April Fresh 2.6L",
+      "category": "Limpieza",
+      "base_price": 8900,
+      "image": "https://usaimport.com.ar/images/downy-april-fresh-26l.jpg",
+      "stock": 30,
+      "unit": "unidad",
+      "description": "Suavizante de telas aroma fresco primaveral"
+    },
+    {
+      "id": "LIM-004",
+      "name": "Cloro Clorox Original 3.78L",
+      "category": "Limpieza",
+      "base_price": 4800,
+      "image": "https://usaimport.com.ar/images/clorox-original-378l.jpg",
+      "stock": 35,
+      "unit": "unidad",
+      "description": "Blanqueador y desinfectante concentrado"
+    },
+    {
+      "id": "LIM-005",
+      "name": "Limpiador Multiusos Mr. Clean 1.4L",
+      "category": "Limpieza",
+      "base_price": 3800,
+      "image": "https://usaimport.com.ar/images/mr-clean-multiusos-14l.jpg",
+      "stock": 40,
+      "unit": "unidad",
+      "description": "Limpiador multiusos con poder desengrasante"
+    },
+    {
+      "id": "LIM-006",
+      "name": "Limpiavidrios Windex Original 709ml",
+      "category": "Limpieza",
+      "base_price": 3200,
+      "image": "https://usaimport.com.ar/images/windex-original-709ml.jpg",
+      "stock": 38,
+      "unit": "unidad",
+      "description": "Limpiador de vidrios y superficies brillantes"
+    },
+    {
+      "id": "LIM-007",
+      "name": "Desinfectante Lysol Spray 350g",
+      "category": "Limpieza",
+      "base_price": 4500,
+      "image": "https://usaimport.com.ar/images/lysol-spray-350g.jpg",
+      "stock": 42,
+      "unit": "unidad",
+      "description": "Desinfectante en aerosol elimina 99.9% bacterias"
+    },
+    {
+      "id": "LIM-008",
+      "name": "Toallitas Desinfectantes Clorox x75",
+      "category": "Limpieza",
+      "base_price": 5200,
+      "image": "https://usaimport.com.ar/images/clorox-wipes-75.jpg",
+      "stock": 30,
+      "unit": "unidad",
+      "description": "Toallitas desinfectantes para superficies, 75 unidades"
+    },
+    {
+      "id": "LIM-009",
+      "name": "Jabón Líquido Dawn Ultra 566ml",
+      "category": "Limpieza",
+      "base_price": 3800,
+      "image": "https://usaimport.com.ar/images/dawn-ultra-566ml.jpg",
+      "stock": 45,
+      "unit": "unidad",
+      "description": "Jabón lavavajillas ultra concentrado"
+    },
+    {
+      "id": "LIM-010",
+      "name": "Bolsas de Basura Glad ForceFlex 30un",
+      "category": "Limpieza",
+      "base_price": 6800,
+      "image": "https://usaimport.com.ar/images/glad-forceflex-30.jpg",
+      "stock": 25,
+      "unit": "pack",
+      "description": "Bolsas de basura resistentes con tecnología ForceFlex"
+    },
+    {
+      "id": "CUID-001",
+      "name": "Champú Head & Shoulders Classic 400ml",
+      "category": "Cuidado Personal",
+      "base_price": 7800,
+      "image": "https://usaimport.com.ar/images/head-shoulders-classic-400ml.jpg",
+      "stock": 28,
+      "unit": "unidad",
+      "description": "Champú anticaspa clásico, uso diario"
+    },
+    {
+      "id": "CUID-002",
+      "name": "Acondicionador Pantene Pro-V 400ml",
+      "category": "Cuidado Personal",
+      "base_price": 7500,
+      "image": "https://usaimport.com.ar/images/pantene-prov-400ml.jpg",
+      "stock": 30,
+      "unit": "unidad",
+      "description": "Acondicionador reparador Pro-V"
+    },
+    {
+      "id": "CUID-003",
+      "name": "Jabón Corporal Dove Beauty Bar 4x106g",
+      "category": "Cuidado Personal",
+      "base_price": 5800,
+      "image": "https://usaimport.com.ar/images/dove-beauty-bar-4pack.jpg",
+      "stock": 35,
+      "unit": "pack",
+      "description": "Jabón en barra hidratante, pack 4 unidades"
+    },
+    {
+      "id": "CUID-004",
+      "name": "Desodorante Old Spice Captain 85g",
+      "category": "Cuidado Personal",
+      "base_price": 4200,
+      "image": "https://usaimport.com.ar/images/old-spice-captain-85g.jpg",
+      "stock": 40,
+      "unit": "unidad",
+      "description": "Desodorante en barra aroma Captain"
+    },
+    {
+      "id": "CUID-005",
+      "name": "Desodorante Secret Clinical 48g",
+      "category": "Cuidado Personal",
+      "base_price": 5500,
+      "image": "https://usaimport.com.ar/images/secret-clinical-48g.jpg",
+      "stock": 22,
+      "unit": "unidad",
+      "description": "Antitranspirante clínico fuerza extra"
+    },
+    {
+      "id": "CUID-006",
+      "name": "Pasta Dental Crest 3D White 116g",
+      "category": "Cuidado Personal",
+      "base_price": 3800,
+      "image": "https://usaimport.com.ar/images/crest-3d-white-116g.jpg",
+      "stock": 45,
+      "unit": "unidad",
+      "description": "Pasta dental blanqueadora 3D White"
+    },
+    {
+      "id": "CUID-007",
+      "name": "Enjuague Bucal Listerine Cool Mint 1L",
+      "category": "Cuidado Personal",
+      "base_price": 6200,
+      "image": "https://usaimport.com.ar/images/listerine-cool-mint-1l.jpg",
+      "stock": 25,
+      "unit": "unidad",
+      "description": "Enjuague bucal sabor menta fresca"
+    },
+    {
+      "id": "CUID-008",
+      "name": "Crema Corporal Nivea Essentially 400ml",
+      "category": "Cuidado Personal",
+      "base_price": 8500,
+      "image": "https://usaimport.com.ar/images/nivea-essentially-400ml.jpg",
+      "stock": 20,
+      "unit": "unidad",
+      "description": "Crema hidratante corporal para piel normal"
+    },
+    {
+      "id": "CUID-009",
+      "name": "Protector Solar Neutrogena SPF 50 88ml",
+      "category": "Cuidado Personal",
+      "base_price": 12800,
+      "image": "https://usaimport.com.ar/images/neutrogena-spf50-88ml.jpg",
+      "stock": 15,
+      "unit": "unidad",
+      "description": "Protector solar broad spectrum SPF 50, resistente al agua"
+    },
+    {
+      "id": "CUID-010",
+      "name": "Maquinilla Gillette Fusion5 4 Cartuchos",
+      "category": "Cuidado Personal",
+      "base_price": 14500,
+      "image": "https://usaimport.com.ar/images/gillette-fusion5-4cart.jpg",
+      "stock": 18,
+      "unit": "pack",
+      "description": "Cartuchos de repuesto Fusion5, 5 hojas"
+    },
+    {
+      "id": "HOG-001",
+      "name": "Papel Higiénico Charmin Ultra Soft 12 Rollos",
+      "category": "Hogar",
+      "base_price": 9800,
+      "image": "https://usaimport.com.ar/images/charmin-ultra-soft-12.jpg",
+      "stock": 30,
+      "unit": "pack",
+      "description": "Papel higiénico ultra suave, 12 rollos mega"
+    },
+    {
+      "id": "HOG-002",
+      "name": "Papel Toalla Bounty Select-A-Size 8 Rollos",
+      "category": "Hogar",
+      "base_price": 11200,
+      "image": "https://usaimport.com.ar/images/bounty-select-size-8.jpg",
+      "stock": 25,
+      "unit": "pack",
+      "description": "Toallas de papel select-a-size, 8 rollos grandes"
+    },
+    {
+      "id": "HOG-003",
+      "name": "Servilletas Kleenex Everyday 4x120un",
+      "category": "Hogar",
+      "base_price": 6800,
+      "image": "https://usaimport.com.ar/images/kleenex-everyday-4pack.jpg",
+      "stock": 35,
+      "unit": "pack",
+      "description": "Servilletas faciales suaves, pack 4 cajas"
+    },
+    {
+      "id": "HOG-004",
+      "name": "Bolsas Ziploc Slider Gallon 15un",
+      "category": "Hogar",
+      "base_price": 4800,
+      "image": "https://usaimport.com.ar/images/ziploc-slider-gallon-15.jpg",
+      "stock": 40,
+      "unit": "pack",
+      "description": "Bolsas de almacenamiento slider, tamaño galón"
+    },
+    {
+      "id": "HOG-005",
+      "name": "Film Plástico Glad ClingWrap 30m",
+      "category": "Hogar",
+      "base_price": 3200,
+      "image": "https://usaimport.com.ar/images/glad-clingwrap-30m.jpg",
+      "stock": 45,
+      "unit": "unidad",
+      "description": "Film plástico adhesivo para alimentos, 30 metros"
+    },
+    {
+      "id": "HOG-006",
+      "name": "Ambientador Febreze Air 250ml",
+      "category": "Hogar",
+      "base_price": 4500,
+      "image": "https://usaimport.com.ar/images/febreze-air-250ml.jpg",
+      "stock": 32,
+      "unit": "unidad",
+      "description": "Eliminador de olores en aerosol, aroma fresco"
+    },
+    {
+      "id": "HOG-007",
+      "name": "Velas Yankee Candle Large Jar 623g",
+      "category": "Hogar",
+      "base_price": 18500,
+      "image": "https://usaimport.com.ar/images/yankee-candle-large.jpg",
+      "stock": 12,
+      "unit": "unidad",
+      "description": "Vela aromática tarro grande, 110-150 horas"
+    },
+    {
+      "id": "HOG-008",
+      "name": "Organizador Plástico Sterilite 66L",
+      "category": "Hogar",
+      "base_price": 12800,
+      "image": "https://usaimport.com.ar/images/sterilite-66l.jpg",
+      "stock": 10,
+      "unit": "unidad",
+      "description": "Caja organizadora con tapa, 66 litros"
+    },
+    {
+      "id": "MAS-001",
+      "name": "Alimento Perro Purina Pro Plan Adulto 14kg",
+      "category": "Mascotas",
+      "base_price": 45000,
+      "image": "https://usaimport.com.ar/images/purina-pro-plan-14kg.jpg",
+      "stock": 8,
+      "unit": "unidad",
+      "description": "Alimento premium para perros adultos, pollo y arroz"
+    },
+    {
+      "id": "MAS-002",
+      "name": "Alimento Gato Purina ONE Adulto 7kg",
+      "category": "Mascotas",
+      "base_price": 28500,
+      "image": "https://usaimport.com.ar/images/purina-one-cat-7kg.jpg",
+      "stock": 12,
+      "unit": "unidad",
+      "description": "Alimento para gatos adultos, fórmula natural"
+    },
+    {
+      "id": "MAS-003",
+      "name": "Arena para Gatos Tidy Cats 9kg",
+      "category": "Mascotas",
+      "base_price": 12800,
+      "image": "https://usaimport.com.ar/images/tidy-cats-9kg.jpg",
+      "stock": 15,
+      "unit": "unidad",
+      "description": "Arena aglomerante control de olores 24/7"
+    },
+    {
+      "id": "MAS-004",
+      "name": "Snacks Perro Milk-Bone Original 900g",
+      "category": "Mascotas",
+      "base_price": 6800,
+      "image": "https://usaimport.com.ar/images/milk-bone-900g.jpg",
+      "stock": 25,
+      "unit": "unidad",
+      "description": "Galletas para perros sabor original, limpian dientes"
+    },
+    {
+      "id": "BEBE-001",
+      "name": "Pañales Huggies Snug & Dry Talla 3 x84",
+      "category": "Bebés",
+      "base_price": 22500,
+      "image": "https://usaimport.com.ar/images/huggies-snug-dry-3-84.jpg",
+      "stock": 15,
+      "unit": "pack",
+      "description": "Pañales ultra absorbentes talla 3 (6-11kg), 84 unidades"
+    },
+    {
+      "id": "BEBE-002",
+      "name": "Pañales Huggies Snug & Dry Talla 4 x72",
+      "category": "Bebés",
+      "base_price": 22500,
+      "image": "https://usaimport.com.ar/images/huggies-snug-dry-4-72.jpg",
+      "stock": 15,
+      "unit": "pack",
+      "description": "Pañales ultra absorbentes talla 4 (9-14kg), 72 unidades"
+    },
+    {
+      "id": "BEBE-003",
+      "name": "Toallitas Huggies Natural Care x168",
+      "category": "Bebés",
+      "base_price": 8500,
+      "image": "https://usaimport.com.ar/images/huggies-wipes-168.jpg",
+      "stock": 20,
+      "unit": "pack",
+      "description": "Toallitas húmedas 99% agua, sin perfume"
+    },
+    {
+      "id": "BEBE-004",
+      "name": "Fórmula Enfamil NeuroPro 581g",
+      "category": "Bebés",
+      "base_price": 32000,
+      "image": "https://usaimport.com.ar/images/enfamil-neuropro-581g.jpg",
+      "stock": 10,
+      "unit": "unidad",
+      "description": "Fórmula infantil con MFGM y DHA, 0-12 meses"
+    },
+    {
+      "id": "SNK-001",
+      "name": "Papas Fritas Lay's Classic 283g",
+      "category": "Snacks",
+      "base_price": 3200,
+      "image": "https://usaimport.com.ar/images/lays-classic-283g.jpg",
+      "stock": 50,
+      "unit": "unidad",
+      "description": "Papas fritas clásicas saladas"
+    },
+    {
+      "id": "SNK-002",
+      "name": "Papas Fritas Lay's BBQ 283g",
+      "category": "Snacks",
+      "base_price": 3200,
+      "image": "https://usaimport.com.ar/images/lays-bbq-283g.jpg",
+      "stock": 45,
+      "unit": "unidad",
+      "description": "Papas fritas sabor barbacoa"
+    },
+    {
+      "id": "SNK-003",
+      "name": "Doritos Nacho Cheese 275g",
+      "category": "Snacks",
+      "base_price": 3500,
+      "image": "https://usaimport.com.ar/images/doritos-nacho-275g.jpg",
+      "stock": 40,
+      "unit": "unidad",
+      "description": "Totopos de maíz sabor queso nacho"
+    },
+    {
+      "id": "SNK-004",
+      "name": "Cheetos Crunchy 237g",
+      "category": "Snacks",
+      "base_price": 3200,
+      "image": "https://usaimport.com.ar/images/cheetos-crunchy-237g.jpg",
+      "stock": 38,
+      "unit": "unidad",
+      "description": "Snacks de maíz crocantes sabor queso"
+    },
+    {
+      "id": "SNK-005",
+      "name": "Galletas Oreo Original 303g",
+      "category": "Snacks",
+      "base_price": 2800,
+      "image": "https://usaimport.com.ar/images/oreo-original-303g.jpg",
+      "stock": 55,
+      "unit": "unidad",
+      "description": "Galletas de chocolate con crema de vainilla"
+    },
+    {
+      "id": "SNK-006",
+      "name": "Chocolates M&M's Peanut 283g",
+      "category": "Snacks",
+      "base_price": 3800,
+      "image": "https://usaimport.com.ar/images/mms-peanut-283g.jpg",
+      "stock": 30,
+      "unit": "unidad",
+      "description": "Chocolates con maní y cobertura de colores"
+    },
+    {
+      "id": "SNK-007",
+      "name": "Barritas Nature Valley Granola 12un",
+      "category": "Snacks",
+      "base_price": 4500,
+      "image": "https://usaimport.com.ar/images/nature-valley-granola-12.jpg",
+      "stock": 25,
+      "unit": "pack",
+      "description": "Barritas de granola crujiente avena y miel, 12 unidades"
+    },
+    {
+      "id": "SNK-008",
+      "name": "Nueces Planters Mixed Nuts 750g",
+      "category": "Snacks",
+      "base_price": 12500,
+      "image": "https://usaimport.com.ar/images/planters-mixed-750g.jpg",
+      "stock": 15,
+      "unit": "unidad",
+      "description": "Frutos secos mixtos: almendras, castañas, maní, nueces"
+    }
+  ]
+}
