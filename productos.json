@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "source": "https://www.usaimport.com.ar/api/products",
-  "synced_at": "2026-12-15T15:45:35.601583",
+  "synced_at": "2026-12-15T16:51:07.344026",
   "total_products": 546,
   "categories": [
     "Accesorios Celular",
@@ -95,7 +95,7 @@
       "category": "Accesorios Celular",
       "base_price": 14900,
       "image": "https://www.usaimport.com.ar/images/airpods-pro-4ta-gen.webp",
-      "stock": 5571,
+      "stock": 5570,
       "unit": "unidad",
       "description": "AirPods 4ta Generación",
       "slug": "airpods-4ta-gen-2"
@@ -455,7 +455,7 @@
       "category": "Accesorios Celular",
       "base_price": 2650,
       "image": "https://www.usaimport.com.ar/images/f699e7910b37e78f22518da9c1dd970c-2-bc150e34d615dbbfdc17503606952536-1024-1024.webp",
-      "stock": 995991,
+      "stock": 995980,
       "unit": "unidad",
       "description": "Fundas de Silicone Case",
       "slug": "fundas-silicone-case-2"
@@ -1007,7 +1007,7 @@
       "category": "Maquillaje",
       "base_price": 800,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1790117526770-D_Q_NP_2X_973833-MLA114019415629_072026-P.webp",
-      "stock": 4861,
+      "stock": 4858,
       "unit": "unidad",
       "description": "Arqueador negro + repuestos",
       "slug": "arqueador-negro-repuestos"
@@ -1019,7 +1019,7 @@
       "category": "Maquillaje",
       "base_price": 900,
       "image": "https://pub-b30fe4df19294c6e954388964273dd18.r2.dev/products/1784313522366-WhatsApp_Image_2026-07-17_at_15.24.40__1_.jpeg",
-      "stock": 9813,
+      "stock": 9812,
       "unit": "unidad",
       "description": "BALSAMO EN BARRA",
       "slug": "balsamo-en-barra-2"
@@ -1199,7 +1199,7 @@
       "category": "Maquillaje",
       "base_price": 1500,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1796422164386-Tu_Historia_Datos_Transferencia_Bancaria_Negocio_Simple_Blanco_Y_Negro_-_2026-12-04T190915.759.webp",
-      "stock": 5054,
+      "stock": 5053,
       "unit": "unidad",
       "description": "Base Skin Perfect - Pink 21",
       "slug": "base-skin-perfect-pink-21"
@@ -1295,7 +1295,7 @@
       "category": "Maquillaje",
       "base_price": 1200,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1796421247938-Tu_Historia_Datos_Transferencia_Bancaria_Negocio_Simple_Blanco_Y_Negro_-_2026-12-04T185250.509.webp",
-      "stock": 5046,
+      "stock": 5043,
       "unit": "unidad",
       "description": "Brillo Labial Gloss - 4 Angels",
       "slug": "brillo-labial-gloss-4-angels"
@@ -1463,7 +1463,7 @@
       "category": "Maquillaje",
       "base_price": 1100,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1787163146487-WhatsApp_Image_2026-08-19_at_12.04.56.jpeg",
-      "stock": 9695,
+      "stock": 9691,
       "unit": "unidad",
       "description": "CORRECTOR OJERAS SKY HIGH",
       "slug": "corrector-ojeras-sky-high"
@@ -1787,7 +1787,7 @@
       "category": "Maquillaje",
       "base_price": 1200,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1789085087868-WhatsApp_Image_2026-09-10_at_21.02.58.jpeg",
-      "stock": 9909,
+      "stock": 9906,
       "unit": "unidad",
       "description": "EXQUISITE SHINY LIP GLOSS",
       "slug": "exquisite-shiny-lip-gloss"
@@ -1835,7 +1835,7 @@
       "category": "Maquillaje",
       "base_price": 600,
       "image": "https://pub-b30fe4df19294c6e954388964273dd18.r2.dev/products/1774379746226-Esponja_por_1.webp",
-      "stock": 4755,
+      "stock": 4750,
       "unit": "unidad",
       "description": "Esponja por 1",
       "slug": "esponja-por-1-2"
@@ -1847,7 +1847,7 @@
       "category": "Maquillaje",
       "base_price": 1100,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1793485570669-Tu_Historia_Datos_Transferencia_Bancaria_Negocio_Simple_Blanco_Y_Negro__80_.webp",
-      "stock": 546,
+      "stock": 544,
       "unit": "unidad",
       "description": "GEL PARA LAMINADO DE CEJAS KALIYA BEAUTY",
       "slug": "gel-para-laminado-de-cejas-kaliya-beauty"
@@ -2099,7 +2099,7 @@
       "category": "Maquillaje",
       "base_price": 1200,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1787176674076-WhatsApp_Image_2026-08-19_at_17.38.25.jpeg",
-      "stock": 9898,
+      "stock": 9897,
       "unit": "unidad",
       "description": "LABIAL LIFTER GLAZE",
       "slug": "labial-lifter-glaze"
@@ -2123,7 +2123,7 @@
       "category": "Maquillaje",
       "base_price": 1100,
       "image": "https://pub-b30fe4df19294c6e954388964273dd18.r2.dev/products/1784313297051-WhatsApp_Image_2026-07-17_at_15.24.39__2_.jpeg",
-      "stock": 70,
+      "stock": 69,
       "unit": "unidad",
       "description": "LAPIZ CORRECTOR Y CONTORNO RETRÁCTIL",
       "slug": "lapiz-correctory-contornoretráctil-2"
@@ -2471,7 +2471,7 @@
       "category": "Maquillaje",
       "base_price": 1200,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1796420710519-Tu_Historia_Datos_Transferencia_Bancaria_Negocio_Simple_Blanco_Y_Negro_-_2026-12-04T184501.800.webp",
-      "stock": 5011,
+      "stock": 5008,
       "unit": "unidad",
       "description": "Lip Oil - 4 Angels",
       "slug": "lip-oil-4-angels"
@@ -2555,7 +2555,7 @@
       "category": "Maquillaje",
       "base_price": 580,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1793634825728-Tu_Historia_Datos_Transferencia_Bancaria_Negocio_Simple_Blanco_Y_Negro__91_.webp",
-      "stock": 99811,
+      "stock": 99809,
       "unit": "unidad",
       "description": "MASCARILLAS FACIALES YARA",
       "slug": "mascarillas-faciales-yara"
@@ -2687,7 +2687,7 @@
       "category": "Maquillaje",
       "base_price": 1400,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1794956777909-mascara-4-angels.webp",
-      "stock": 5029,
+      "stock": 5027,
       "unit": "unidad",
       "description": "Mascaras de Pestañas 4 Angels",
       "slug": "mascaras-de-pestanas-4-angels"
@@ -2699,7 +2699,7 @@
       "category": "Maquillaje",
       "base_price": 250,
       "image": "https://pub-b30fe4df19294c6e954388964273dd18.r2.dev/products/1783798958026-WhatsApp-Image-2026-07-10-at-5.46.15-PM.webp",
-      "stock": 129286,
+      "stock": 129284,
       "unit": "unidad",
       "description": "Mascarilla Hidratante de labios",
       "slug": "mascarilla-hidratante-labios-2"
@@ -2891,7 +2891,7 @@
       "category": "Maquillaje",
       "base_price": 450,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1788212020782-WhatsApp-Image-2026-08-31-at-2.44.24-PM.webp",
-      "stock": 49533,
+      "stock": 49531,
       "unit": "unidad",
       "description": "Parches Para Acne",
       "slug": "parches-para-acne"
@@ -2987,7 +2987,7 @@
       "category": "Maquillaje",
       "base_price": 1200,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1793486580561-Tu_Historia_Datos_Transferencia_Bancaria_Negocio_Simple_Blanco_Y_Negro__82_.webp",
-      "stock": 566626,
+      "stock": 566624,
       "unit": "unidad",
       "description": "RIMEL SKY HIGH TRANSPARENTE – MAINE GLAMOUR",
       "slug": "rimel-sky-high-transparente-maine-glamour"
@@ -3251,7 +3251,7 @@
       "category": "Maquillaje",
       "base_price": 1000,
       "image": "https://pub-b30fe4df19294c6e954388964273dd18.r2.dev/products/1779561691543-ChatGPT_Image_23_may_2026__15_39_56.png",
-      "stock": 1099819,
+      "stock": 1099815,
       "unit": "unidad",
       "description": "SET ESPONJAS X4",
       "slug": "set-esponjas-x4-2"
@@ -3311,7 +3311,7 @@
       "category": "Maquillaje",
       "base_price": 1500,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1796424088801-Tu_Historia_Datos_Transferencia_Bancaria_Negocio_Simple_Blanco_Y_Negro_-_2026-12-04T194043.763.webp",
-      "stock": 5064,
+      "stock": 5062,
       "unit": "unidad",
       "description": "Set de Brochas Sirena x4",
       "slug": "set-de-brochas-sirena-x4"
@@ -4955,7 +4955,7 @@
       "category": "Perfumes Estándar",
       "base_price": 9500,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1785875240222-HXxyQIwdnhc38cIz6HH63ASsJfokjzgPlc4jSrXY.jpg",
-      "stock": 7120,
+      "stock": 7118,
       "unit": "unidad",
       "description": "Body Splash Victoria's Secret",
       "slug": "body-splash-victorias-secret"
@@ -4979,7 +4979,7 @@
       "category": "Perfumes Estándar",
       "base_price": 29900,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1785953505763-xerjoff-022596wj-2.webp",
-      "stock": 4503,
+      "stock": 4502,
       "unit": "unidad",
       "description": "Erba Pura G5 (Con pañuelo)",
       "slug": "erba-pura-panuelo-2"
@@ -5027,7 +5027,7 @@
       "category": "Perfumes Estándar",
       "base_price": 17000,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1789850067310-D_NQ_NP_866064-MLA92399626508_092025-O.webp",
-      "stock": 5858,
+      "stock": 5857,
       "unit": "unidad",
       "description": "Hawas ice Estandar",
       "slug": "hawas-ice-estandar"
@@ -5111,7 +5111,7 @@
       "category": "Perfumes Estándar",
       "base_price": 24000,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1788033512828-3-45b2be0af9ac4f238917802655071419-1024-1024.webp",
-      "stock": 589,
+      "stock": 588,
       "unit": "unidad",
       "description": "LATAFFA KHAMRA ESTANDAR",
       "slug": "lataffa-khamra-estandar"
@@ -5231,7 +5231,7 @@
       "category": "Perfumes Estándar",
       "base_price": 17000,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1795882690570-Tu_Historia_Datos_Transferencia_Bancaria_Negocio_Simple_Blanco_Y_Negro_-_2026-11-28T131805.426.webp",
-      "stock": 4990,
+      "stock": 4989,
       "unit": "unidad",
       "description": "Odyssey Candee 100ml Estandar",
       "slug": "odyssey-candee-100ml-estandar"
@@ -5243,7 +5243,7 @@
       "category": "Perfumes Estándar",
       "base_price": 17000,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1795880326106-Tu_Historia_Datos_Transferencia_Bancaria_Negocio_Simple_Blanco_Y_Negro_-_2026-11-28T123730.555.webp",
-      "stock": 5045,
+      "stock": 5044,
       "unit": "unidad",
       "description": "Odyssey Go Mango 100ml Estandar",
       "slug": "odyssey-go-mango-100ml-estandar"
@@ -5267,7 +5267,7 @@
       "category": "Perfumes Estándar",
       "base_price": 17000,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1785350465676-file-ab3c631ba4f59df64d17634917030835-1024-1024.webp",
-      "stock": 88803,
+      "stock": 88802,
       "unit": "unidad",
       "description": "Odyssey Marshmallow - 100ml estandar",
       "slug": "odyssey-marshmallow-100ml-estandar-"
@@ -5363,7 +5363,7 @@
       "category": "Perfumes Estándar",
       "base_price": 31200,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1797277392150-Tu_Historia_Datos_Transferencia_Bancaria_Negocio_Simple_Blanco_Y_Negro_-_2026-12-14T164253.742.webp",
-      "stock": 99999703,
+      "stock": 99999701,
       "unit": "unidad",
       "description": "Perfumeros Arabes Premium (Caja de 24u)",
       "slug": "perfumeros-arabes-premium-2"
@@ -5999,7 +5999,7 @@
       "category": "Vapers",
       "base_price": 3500,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1787337922736-ChatGPT_Image_21_ago_2026__15_44_57.png",
-      "stock": 44537,
+      "stock": 44535,
       "unit": "unidad",
       "description": "EBCREATE BC5000 (5.000 puffs)",
       "slug": "ebcreate-bc5000-5000-puffs"
@@ -6011,7 +6011,7 @@
       "category": "Vapers",
       "base_price": 4000,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1787337582250-ebdesign_te6000_disposable_-_default.png",
-      "stock": 22713,
+      "stock": 22709,
       "unit": "unidad",
       "description": "EBDesign TE6000",
       "slug": "ebdesign-te6000"
@@ -6023,7 +6023,7 @@
       "category": "Vapers",
       "base_price": 21000,
       "image": "https://pub-b30fe4df19294c6e954388964273dd18.r2.dev/products/1779820463799-ChatGPT_Image_23_may_2026__14_31_08.png",
-      "stock": 2324,
+      "stock": 2314,
       "unit": "unidad",
       "description": "ELFBAR Ice King 40k",
       "slug": "elfbar-ice-king-40k-2"
@@ -6047,7 +6047,7 @@
       "category": "Vapers",
       "base_price": 3500,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1787338180209-elf-bar-te5000-portada.jpg",
-      "stock": 55750,
+      "stock": 55749,
       "unit": "unidad",
       "description": "Elfbar TE5.000",
       "slug": "elfbar-te5000"
@@ -6107,7 +6107,7 @@
       "category": "Vapers",
       "base_price": 15500,
       "image": "https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1794955028405-reign-bar2__1_.webp",
-      "stock": 50365,
+      "stock": 50364,
       "unit": "unidad",
       "description": "Reign Bar 50K",
       "slug": "reign-bar-50k-"
