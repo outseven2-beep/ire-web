@@ -1045,7 +1045,11 @@
   let categoryCounts = {};
   let activeCategory = 'all';
   let searchQuery = '';
-  let cart = JSON.parse(localStorage.getItem('ire_cart') || '[]');
+  let cart = [];
+  try {
+    var savedCart = JSON.parse(localStorage.getItem('ire_cart') || '[]');
+    if (Array.isArray(savedCart)) cart = savedCart.filter(function(i){ return i && i.id && Number(i.qty) > 0; });
+  } catch (e) { cart = []; }
 
   // ============ DOM ELEMENTS ============
   const categoryBar = document.getElementById('categoryBar');
@@ -1106,7 +1110,7 @@
   const calcFinalPrice = (base) => Math.round(base * CONFIG.MULTIPLIER);
   const getSubtotal = () => cart.reduce((sum, item) => sum + item.finalPrice * item.qty, 0);
   const getTotalQty = () => cart.reduce((sum, item) => sum + item.qty, 0);
-  const saveCart = () => localStorage.setItem('ire_cart', JSON.stringify(cart));
+  const saveCart = () => { try { localStorage.setItem('ire_cart', JSON.stringify(cart)); } catch (e) {} };
   const showToast = (msg, type = 'success') => {
     toastText.textContent = msg;
     toast.className = 'toast show ' + type;
@@ -1174,10 +1178,10 @@
       const matchesCat = activeCategory === 'all' || p.category === activeCategory;
       const matchesSearch = !searchQuery ||
         p.name.toLowerCase().includes(searchQuery) ||
-        p.description?.toLowerCase().includes(searchQuery) ||
+        (p.description || '').toLowerCase().includes(searchQuery) ||
         p.category.toLowerCase().includes(searchQuery);
       // Solo ocultar si agotado === true, sin_stock === true, o stock === 0
-      const isOut = p.agotado === true || p.sin_stock === true || p.stock === 0;
+      const isOut = p.agotado === true || p.sin_stock === true || p.disponible === false || p.stock === 0;
       const hasPrice = Number(p.base_price) > 0;
       return matchesCat && matchesSearch && !isOut && hasPrice;
     });
@@ -1196,7 +1200,7 @@
       const maxStock = p.stock;
       const isLowStock = maxStock > 0 && maxStock <= 5 && maxStock < 1000000; // no marcar low si stock masivo
       const canAdd = qty < maxStock;
-      return `<article class="product-card" role="listitem" data-id="${p.id}"><div class="product-image"><img src="${p.image}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><svg class="placeholder" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg></div><div class="product-info"><span class="product-category">${p.category}</span><h3 class="product-name">${p.name}</h3><p class="product-stock ${isLowStock ? 'low' : 'ok'}">${isLowStock ? `⚠ Quedan ${maxStock} unidades` : `Disponible: ${maxStock > 1000000 ? 'Stock amplio' : maxStock} unidades`}</p><div class="product-footer"><div><span class="product-price">${fmt(finalPrice)}</span></div><div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><div class="qty-selector"><button class="qty-btn" data-action="decrease" ${qty <= 0 ? 'disabled' : ''} aria-label="Disminuir">−</button><span class="qty-value" data-qty>${qty}</span><button class="qty-btn" data-action="increase" ${qty >= maxStock ? 'disabled' : ''} aria-label="Aumentar">+</button></div><button class="add-btn ${qty > 0 ? 'in-cart' : ''}" data-action="${qty > 0 ? 'update' : 'add'}" ${!canAdd ? 'disabled' : ''} aria-label="${qty > 0 ? 'Actualizar' : 'Agregar'}">${qty > 0 ? `<svg xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>En carrito (${qty})` : `<svg xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>Agregar`}</button></div></div></div></article>';
+      return `<article class="product-card" role="listitem" data-id="${p.id}"><div class="product-image"><img src="${p.image}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><svg class="placeholder" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg></div><div class="product-info"><span class="product-category">${p.category}</span><h3 class="product-name">${p.name}</h3><p class="product-stock ${isLowStock ? 'low' : 'ok'}">${isLowStock ? `⚠ Quedan ${maxStock} unidades` : `Disponible: ${maxStock > 1000000 ? 'Stock amplio' : maxStock} unidades`}</p><div class="product-footer"><div><span class="product-price">${fmt(finalPrice)}</span></div><div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><div class="qty-selector"><button class="qty-btn" data-action="decrease" ${qty <= 0 ? 'disabled' : ''} aria-label="Disminuir">−</button><span class="qty-value" data-qty>${qty}</span><button class="qty-btn" data-action="increase" ${qty >= maxStock ? 'disabled' : ''} aria-label="Aumentar">+</button></div><button class="add-btn ${qty > 0 ? 'in-cart' : ''}" data-action="${qty > 0 ? 'update' : 'add'}" ${!canAdd ? 'disabled' : ''} aria-label="${qty > 0 ? 'Actualizar' : 'Agregar'}">${qty > 0 ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>En carrito (${qty})` : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>Agregar`}</button></div></div></div></article>`;
     }).join('');
 
     bindProductEvents();
@@ -1220,11 +1224,11 @@
         if (newQty > 0) {
           actionBtn.classList.add('in-cart');
           actionBtn.dataset.action = 'update';
-          actionBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>En carrito (${newQty})`;
+          actionBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>En carrito (${newQty})`;
         } else {
           actionBtn.classList.remove('in-cart');
           actionBtn.dataset.action = 'add';
-          actionBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>Agregar`;
+          actionBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>Agregar`;
         }
         actionBtn.disabled = newQty >= product.stock;
       };
@@ -1235,7 +1239,7 @@
       });
       increaseBtn.addEventListener('click', () => {
         let item = cart.find(i => i.id === id);
-        const newQty = (item?.qty || 0) + 1;
+        const newQty = (item ? item.qty : 0) + 1;
         if (newQty > product.stock) return;
         if (item) item.qty = newQty;
         else cart.push({ id, qty: 1, finalPrice: calcFinalPrice(product.base_price) });
@@ -1268,8 +1272,8 @@
     cartContent.innerHTML = `<div class="cart-items">${cart.map(item => {
       const product = allProducts.find(p => p.id === item.id);
       if (!product) return '';
-      return `<div class="cart-item" data-id="${item.id}"><div class="cart-item-image"><img src="${product.image}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><svg class="placeholder" xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg></div><div class="cart-item-details"><div class="cart-item-name">${product.name}</div><div class="cart-item-price">${fmt(item.finalPrice)} c/u</div><div class="cart-item-qty"><button class="qty-btn" data-action="decrease" ${item.qty <= 1 ? 'disabled' : ''} aria-label="Disminuir">−</button><span class="qty-value">${item.qty}</span><button class="qty-btn" data-action="increase" ${item.qty >= product.stock ? 'disabled' : ''} aria-label="Aumentar">+</button><button class="cart-item-remove" data-action="remove" aria-label="Eliminar">Eliminar</button></div></div></div>`;
-    }).join('')}</div><div class="cart-divider"></div><div class="cart-summary"><div class="summary-row"><span class="summary-label">Subtotal (${totalQty} items)</span><span class="summary-value">${fmt(subtotal)}</span></div><div class="summary-row total"><span class="summary-label">Total</span><span class="summary-value">${fmt(subtotal)}</span></div><div class="min-purchase-notice"><div class="min-purchase-bar"><div class="min-purchase-fill" style="width: ${Math.min(100, (subtotal / CONFIG.MIN_PURCHASE) * 100)}%"></div></div><div class="min-purchase-text"><span>Mínimo para comprar: <strong>${fmt(CONFIG.MIN_PURCHASE)}</strong></span><span>${meetsMin ? '✓ Alcanzado' : `Faltan <strong>${fmt(CONFIG.MIN_PURCHASE - subtotal)}</strong>`}</span></div></div><div class="shipping-notice"><svg xmlns="http://www.w3.org/2000.svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 12V7H5"/><path d="M7 21v-6"/><path d="M16 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4Z"/></svg><span><strong>${CONFIG.SHIPPING_NOTICE}</strong> — ${CONFIG.DELIVERY_NOTICE}</span></div></div>`;
+      return `<div class="cart-item" data-id="${item.id}"><div class="cart-item-image"><img src="${product.image}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><svg class="placeholder" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg></div><div class="cart-item-details"><div class="cart-item-name">${product.name}</div><div class="cart-item-price">${fmt(item.finalPrice)} c/u</div><div class="cart-item-qty"><button class="qty-btn" data-action="decrease" ${item.qty <= 1 ? 'disabled' : ''} aria-label="Disminuir">−</button><span class="qty-value">${item.qty}</span><button class="qty-btn" data-action="increase" ${item.qty >= product.stock ? 'disabled' : ''} aria-label="Aumentar">+</button><button class="cart-item-remove" data-action="remove" aria-label="Eliminar">Eliminar</button></div></div></div>`;
+    }).join('')}</div><div class="cart-divider"></div><div class="cart-summary"><div class="summary-row"><span class="summary-label">Subtotal (${totalQty} items)</span><span class="summary-value">${fmt(subtotal)}</span></div><div class="summary-row total"><span class="summary-label">Total</span><span class="summary-value">${fmt(subtotal)}</span></div><div class="min-purchase-notice"><div class="min-purchase-bar"><div class="min-purchase-fill" style="width: ${Math.min(100, (subtotal / CONFIG.MIN_PURCHASE) * 100)}%"></div></div><div class="min-purchase-text"><span>Mínimo para comprar: <strong>${fmt(CONFIG.MIN_PURCHASE)}</strong></span><span>${meetsMin ? '✓ Alcanzado' : `Faltan <strong>${fmt(CONFIG.MIN_PURCHASE - subtotal)}</strong>`}</span></div></div><div class="shipping-notice"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 12V7H5"/><path d="M7 21v-6"/><path d="M16 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4Z"/></svg><span><strong>${CONFIG.SHIPPING_NOTICE}</strong> — ${CONFIG.DELIVERY_NOTICE}</span></div></div>`;
 
     bindCartItemEvents();
   }
@@ -1392,7 +1396,7 @@
     }
 
     if (!data) {
-      const msg = 'No se pudo cargar productos.json: ' + (lastError?.message || 'desconocido');
+      const msg = 'No se pudo cargar productos.json: ' + ((lastError && lastError.message) || 'desconocido');
       console.error('[Iré]', msg);
       productsGrid.innerHTML = `<div class="empty-state" style="color: var(--danger);"><p>Error cargando catálogo</p><p style="font-size: 13px; color: var(--fg-muted); margin-top: 8px;">${msg}</p><p style="font-size: 12px; margin-top: 8px;">Rutas probadas: ${paths.join(', ')}</p></div>`;
       return;
@@ -1409,17 +1413,21 @@
     }
 
     // Normalizar cada producto
-    allProducts = rawProducts.map(p => ({
-      id: String(p.id ?? p.source_id ?? ''),
-      name: String(p.name ?? ''),
-      category: String(p.category ?? 'Sin categoría'),
-      base_price: Number(p.base_price ?? p.price ?? p.costo_base ?? 0),
-      image: String(p.image ?? ''),
-      stock: Number(p.stock ?? p.cantidad ?? 0),
-      agotado: p.agotado === true,
-      sin_stock: p.sin_stock === true,
-      description: String(p.description ?? p.name ?? '')
-    })).filter(p => p.id && p.name);
+    allProducts = rawProducts.map(p => {
+      const pick = (a, b, c, d) => (a !== undefined && a !== null && a !== '') ? a : ((b !== undefined && b !== null && b !== '') ? b : ((c !== undefined && c !== null && c !== '') ? c : d));
+      return {
+        id: String(pick(p.id, p.source_id, '', '')),
+        name: String(pick(p.name, '', '', '')),
+        category: String(pick(p.category, 'Sin categoría', '', '')),
+        base_price: Number(pick(p.base_price, p.precio_original, pick(p.costo, p.precio, p.price, 0), 0)),
+        image: String(pick(p.image, '', '', '')),
+        stock: Number(pick(p.stock, p.cantidad, 0, 0)),
+        agotado: p.agotado === true,
+        sin_stock: p.sin_stock === true,
+        disponible: p.disponible === false ? false : true,
+        description: String(pick(p.description, p.name, '', ''))
+      };
+    }).filter(p => p.id && p.name);
 
     console.log('[Iré] Normalized products:', allProducts.length);
 
