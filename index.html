@@ -1372,10 +1372,11 @@
     for (const path of paths) {
       try {
         console.log('[Iré] Trying fetch:', path);
-        const res = await fetch(path);
+        const res = await fetch(path, { cache: 'no-cache' });
+        console.log('[Iré] Fetch response:', path, res.status, res.ok);
         if (res.ok) {
           data = await res.json();
-          console.log('[Iré] Loaded from:', path);
+          console.log('[Iré] Loaded from:', path, 'keys:', Object.keys(data));
           break;
         }
         lastError = new Error(`HTTP ${res.status}`);
@@ -1386,13 +1387,20 @@
     }
 
     if (!data) {
-      throw lastError || new Error('No se pudo cargar productos.json desde ninguna ruta');
+      const msg = 'No se pudo cargar productos.json: ' + (lastError?.message || 'desconocido');
+      console.error('[Iré]', msg);
+      productsGrid.innerHTML = `<div class="empty-state" style="color: var(--danger);"><p>Error cargando catálogo</p><p style="font-size: 13px; color: var(--fg-muted); margin-top: 8px;">${msg}</p><p style="font-size: 12px; margin-top: 8px;">Rutas probadas: ${paths.join(', ')}</p></div>`;
+      return;
     }
 
     // Leer array desde data.products, data.productos o array directo
     const rawProducts = data.products || data.productos || (Array.isArray(data) ? data : []);
+    console.log('[Iré] rawProducts length:', rawProducts.length);
     if (!rawProducts.length) {
-      throw new Error('No se encontró array de productos en data.products, data.productos ni raíz');
+      const msg = 'No se encontró array de productos. Keys en JSON: ' + Object.keys(data).join(', ');
+      console.error('[Iré]', msg);
+      productsGrid.innerHTML = `<div class="empty-state" style="color: var(--danger);"><p>Error en datos</p><p style="font-size: 13px; color: var(--fg-muted); margin-top: 8px;">${msg}</p></div>`;
+      return;
     }
 
     // Normalizar cada producto
@@ -1407,6 +1415,8 @@
       sin_stock: p.sin_stock === true,
       description: String(p.description ?? p.name ?? '')
     })).filter(p => p.id && p.name);
+
+    console.log('[Iré] Normalized products:', allProducts.length);
 
     // Categorías únicas ordenadas
     categories = [...new Set(allProducts.map(p => p.category))].sort();
