@@ -1364,22 +1364,27 @@
     console.log('[Iré] Initializing...');
     productsGrid.innerHTML = Array.from({length: 8}, () => `<div class="product-skeleton" aria-hidden="true"><div class="img"></div><div class="content"><div class="line short"></div><div class="line medium"></div><div class="line short"></div><div class="line price"></div></div></div>`).join('');
 
-    // Try multiple paths for productos.json (GitHub Pages subdirectory support)
-    const paths = ['./productos.json', '/productos.json', 'productos.json'];
+    // Try multiple paths for productos.json (GitHub Pages subdirectory support) - cache bust
+    const timestamp = Date.now();
+    const paths = [
+      './productos.json?v=' + timestamp,
+      '/productos.json?v=' + timestamp,
+      'productos.json?v=' + timestamp
+    ];
     let data = null;
     let lastError = null;
 
     for (const path of paths) {
       try {
         console.log('[Iré] Trying fetch:', path);
-        const res = await fetch(path, { cache: 'no-cache' });
-        console.log('[Iré] Fetch response:', path, res.status, res.ok);
+        const res = await fetch(path, { cache: 'no-cache', headers: { 'Cache-Control': 'no-cache' } });
+        console.log('[Iré] Fetch response:', path, res.status, res.ok, res.statusText);
         if (res.ok) {
           data = await res.json();
           console.log('[Iré] Loaded from:', path, 'keys:', Object.keys(data));
           break;
         }
-        lastError = new Error(`HTTP ${res.status}`);
+        lastError = new Error(`HTTP ${res.status} ${res.statusText}`);
       } catch (err) {
         lastError = err;
         console.warn('[Iré] Fetch failed for', path, err);
@@ -1437,6 +1442,18 @@
     renderProducts();
     updateCartUI();
     console.log('[Iré] Ready');
+    
+    // Fallback: if no products rendered after 2s, show debug info
+    setTimeout(() => {
+      const cards = productsGrid.querySelectorAll('.product-card');
+      if (cards.length === 0 && allProducts.length > 0) {
+        console.warn('[Iré] Products loaded but none rendered - filter issue?');
+        console.log('[Iré] allProducts:', allProducts.length, 'categories:', categories.length);
+        console.log('[Iré] activeCategory:', activeCategory, 'searchQuery:', searchQuery);
+        const sample = allProducts[0];
+        console.log('[Iré] Sample product:', { id: sample.id, name: sample.name, category: sample.category, base_price: sample.base_price, stock: sample.stock, agotado: sample.agotado, sin_stock: sample.sin_stock });
+      }
+    }, 2000);
   }
 
   if (document.readyState === 'loading') {
