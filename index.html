@@ -601,7 +601,7 @@
       margin-bottom: 3px;
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis.
+      text-overflow: ellipsis;
     }
     .cart-item-price {
       font-family: 'Space Grotesk', sans-serif;
@@ -1048,7 +1048,11 @@
   let cart = [];
   try {
     var savedCart = JSON.parse(localStorage.getItem('ire_cart') || '[]');
-    if (Array.isArray(savedCart)) cart = savedCart.filter(function(i){ return i && i.id && Number(i.qty) > 0; });
+    if (Array.isArray(savedCart)) {
+      cart = savedCart
+        .filter(function(i){ return i && i.id && Number(i.qty) > 0; })
+        .map(function(i){ return { id: String(i.id), qty: Math.max(1, Math.floor(Number(i.qty) || 0)) }; });
+    }
   } catch (e) { cart = []; }
 
   // ============ DOM ELEMENTS ============
@@ -1119,18 +1123,17 @@
 
   // ============ CART OPEN/CLOSE ============
   function openCart() {
-    console.log('[Iré] Opening cart');
     cartOverlay.classList.add('open');
-    cartSidebar.setAttribute('aria-hidden', 'false');
+    cartOverlay.setAttribute('aria-hidden', 'false');
     cartTrigger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
     updateCartUI();
   }
   function closeCart() {
     cartOverlay.classList.remove('open');
-    cartSidebar.setAttribute('aria-hidden', 'true');
+    cartOverlay.setAttribute('aria-hidden', 'true');
     cartTrigger.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    if (!modalOverlay.classList.contains('open')) document.body.style.overflow = '';
   }
 
   // ============ MODAL ============
@@ -1138,12 +1141,17 @@
     modalOverlay.classList.add('open');
     modalOverlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    document.getElementById('customerName').focus();
+    const nameInput = document.getElementById('customerName');
+    if (nameInput) nameInput.focus();
   }
   function closeModal() {
     modalOverlay.classList.remove('open');
     modalOverlay.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    if (cartOverlay.classList.contains('open')) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
   }
 
   // ============ RENDER CATEGORIES ============
@@ -1225,12 +1233,13 @@
           actionBtn.classList.add('in-cart');
           actionBtn.dataset.action = 'update';
           actionBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>En carrito (${newQty})`;
+          actionBtn.disabled = false;
         } else {
           actionBtn.classList.remove('in-cart');
           actionBtn.dataset.action = 'add';
           actionBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>Agregar`;
+          actionBtn.disabled = newQty >= product.stock;
         }
-        actionBtn.disabled = newQty >= product.stock;
       };
 
       decreaseBtn.addEventListener('click', () => {
@@ -1239,16 +1248,29 @@
       });
       increaseBtn.addEventListener('click', () => {
         let item = cart.find(i => i.id === id);
-        const newQty = (item ? item.qty : 0) + 1;
+        const currentQty = item ? Number(item.qty) || 0 : 0;
+        const newQty = currentQty + 1;
         if (newQty > product.stock) return;
-        if (item) item.qty = newQty;
-        else cart.push({ id, qty: 1, finalPrice: calcFinalPrice(product.base_price) });
+        if (item) {
+          item.qty = newQty;
+          item.finalPrice = calcFinalPrice(product.base_price);
+        } else {
+          cart.push({ id, qty: 1, finalPrice: calcFinalPrice(product.base_price) });
+        }
         saveCart(); updateCartUI(); updateQtyUI(newQty);
       });
       actionBtn.addEventListener('click', () => {
         if (actionBtn.dataset.action === 'add') {
+          const existing = cart.find(i => i.id === id);
+          if (existing) {
+            updateCartUI();
+            openCart();
+            return;
+          }
           cart.push({ id, qty: 1, finalPrice: calcFinalPrice(product.base_price) });
           saveCart(); updateCartUI(); updateQtyUI(1); openCart();
+        } else {
+          openCart();
         }
       });
     });
@@ -1256,6 +1278,26 @@
 
   // ============ CART UI ============
   function updateCartUI() {
+    // Normalizar carrito contra catálogo actual (precios/stock/ids válidos)
+    if (allProducts.length > 0) {
+      let changed = false;
+      const normalized = [];
+      cart.forEach(item => {
+        const product = allProducts.find(p => p.id === item.id);
+        if (!product) { changed = true; return; }
+        const maxStock = Math.max(0, Number(product.stock) || 0);
+        if (maxStock <= 0 || product.agotado === true || product.sin_stock === true || product.disponible === false) { changed = true; return; }
+        const qty = Math.max(1, Math.min(Math.floor(Number(item.qty) || 0), maxStock));
+        const finalPrice = calcFinalPrice(product.base_price);
+        if (qty !== item.qty || item.finalPrice !== finalPrice) changed = true;
+        normalized.push({ id: product.id, qty, finalPrice });
+      });
+      if (changed) {
+        cart = normalized;
+        saveCart();
+      }
+    }
+
     const subtotal = getSubtotal();
     const totalQty = getTotalQty();
     const meetsMin = subtotal >= CONFIG.MIN_PURCHASE;
@@ -1263,6 +1305,9 @@
     cartCount.textContent = totalQty;
     cartSubtotal.textContent = fmt(subtotal);
     checkoutBtn.disabled = !meetsMin || totalQty === 0;
+    checkoutBtn.title = (totalQty === 0)
+      ? 'Agregá productos para iniciar tu pedido'
+      : (meetsMin ? 'Finalizar pedido' : `Te faltan ${fmt(CONFIG.MIN_PURCHASE - subtotal)} para alcanzar el mínimo`);
 
     if (totalQty === 0) {
       cartContent.innerHTML = `<div class="cart-empty"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" x2="9" y1="6" y2="6"/><line x1="9" x2="17" y1="16" y2="16"/><path d="M17 16v-6a2 2 0 0 0-2-2H9"/></svg><p>Tu carrito está vacío</p></div>`;
@@ -1272,7 +1317,7 @@
     cartContent.innerHTML = `<div class="cart-items">${cart.map(item => {
       const product = allProducts.find(p => p.id === item.id);
       if (!product) return '';
-      return `<div class="cart-item" data-id="${item.id}"><div class="cart-item-image"><img src="${product.image}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><svg class="placeholder" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg></div><div class="cart-item-details"><div class="cart-item-name">${product.name}</div><div class="cart-item-price">${fmt(item.finalPrice)} c/u</div><div class="cart-item-qty"><button class="qty-btn" data-action="decrease" ${item.qty <= 1 ? 'disabled' : ''} aria-label="Disminuir">−</button><span class="qty-value">${item.qty}</span><button class="qty-btn" data-action="increase" ${item.qty >= product.stock ? 'disabled' : ''} aria-label="Aumentar">+</button><button class="cart-item-remove" data-action="remove" aria-label="Eliminar">Eliminar</button></div></div></div>`;
+      return `<div class="cart-item" data-id="${item.id}"><div class="cart-item-image"><img src="${product.image}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><svg class="placeholder" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg></div><div class="cart-item-details"><div class="cart-item-name">${product.name}</div><div class="cart-item-price">${fmt(item.finalPrice)} c/u</div><div class="cart-item-qty"><button class="qty-btn" data-action="decrease" aria-label="Disminuir">−</button><span class="qty-value">${item.qty}</span><button class="qty-btn" data-action="increase" ${item.qty >= product.stock ? 'disabled' : ''} aria-label="Aumentar">+</button><button class="cart-item-remove" data-action="remove" aria-label="Eliminar">Eliminar</button></div></div></div>`;
     }).join('')}</div><div class="cart-divider"></div><div class="cart-summary"><div class="summary-row"><span class="summary-label">Subtotal (${totalQty} items)</span><span class="summary-value">${fmt(subtotal)}</span></div><div class="summary-row total"><span class="summary-label">Total</span><span class="summary-value">${fmt(subtotal)}</span></div><div class="min-purchase-notice"><div class="min-purchase-bar"><div class="min-purchase-fill" style="width: ${Math.min(100, (subtotal / CONFIG.MIN_PURCHASE) * 100)}%"></div></div><div class="min-purchase-text"><span>Mínimo para comprar: <strong>${fmt(CONFIG.MIN_PURCHASE)}</strong></span><span>${meetsMin ? '✓ Alcanzado' : `Faltan <strong>${fmt(CONFIG.MIN_PURCHASE - subtotal)}</strong>`}</span></div></div><div class="shipping-notice"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 12V7H5"/><path d="M7 21v-6"/><path d="M16 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4Z"/></svg><span><strong>${CONFIG.SHIPPING_NOTICE}</strong> — ${CONFIG.DELIVERY_NOTICE}</span></div></div>`;
 
     bindCartItemEvents();
@@ -1315,14 +1360,48 @@
     modalConfirm.classList.add('btn-loading');
     modalConfirm.disabled = true;
 
-    const itemsDetail = cart.map(item => {
+    const validCart = cart.map(item => {
       const p = allProducts.find(pr => pr.id === item.id);
-      return p ? `${p.name} x${item.qty} - ${fmt(item.finalPrice)} c/u = ${fmt(item.finalPrice * item.qty)}` : '';
-    }).filter(Boolean).join('\n');
+      if (!p) return null;
+      const qty = Math.max(1, Math.min(Number(item.qty) || 0, Number(p.stock) || 0));
+      const unit = calcFinalPrice(p.base_price);
+      return { id: p.id, name: p.name, qty, unit, line: unit * qty };
+    }).filter(Boolean);
+
+    if (validCart.length === 0) {
+      showToast('Tu carrito no tiene productos válidos. Revisalo e intentá de nuevo.', 'error');
+      cart = [];
+      saveCart();
+      updateCartUI();
+      renderProducts();
+      modalConfirm.classList.remove('btn-loading');
+      modalConfirm.disabled = false;
+      return;
+    }
+
+    const subtotalValid = validCart.reduce((s, i) => s + i.line, 0);
+    if (subtotalValid < CONFIG.MIN_PURCHASE) {
+      showToast(`El mínimo es ${fmt(CONFIG.MIN_PURCHASE)}`, 'error');
+      modalConfirm.classList.remove('btn-loading');
+      modalConfirm.disabled = false;
+      updateCartUI();
+      return;
+    }
+
+    const itemsDetail = validCart.map(i => `${i.name} x${i.qty} - ${fmt(i.unit)} c/u = ${fmt(i.line)}`).join('\n');
 
     const payload = {
-      subject: `Nuevo pedido Iré - ${customerName}`,
-      message: `NUEVO PEDIDO MAYORISTA IRÉ\n\nCliente: ${customerName}\nWhatsApp: ${whatsapp}\n${email ? `Email: ${email}\n` : ''}Dirección: ${address}\n\nDETALLE DE PRODUCTOS:\n${itemsDetail}\n\nSUBTOTAL: ${fmt(subtotal)}\nTOTAL: ${fmt(subtotal)}\n\n${CONFIG.SHIPPING_NOTICE}\n${CONFIG.DELIVERY_NOTICE}\n\n---\nEnviado desde la tienda Iré`
+      _subject: `Nuevo pedido Iré - ${customerName}`,
+      _template: 'table',
+      nombre_o_local: customerName,
+      whatsapp: whatsapp,
+      email: email || '-',
+      direccion_localidad_notas: address,
+      detalle_pedido: itemsDetail,
+      total: fmt(subtotalValid),
+      envio: CONFIG.SHIPPING_NOTICE,
+      entrega: CONFIG.DELIVERY_NOTICE,
+      message: `NUEVO PEDIDO MAYORISTA IRÉ\n\nCliente: ${customerName}\nWhatsApp: ${whatsapp}\n${email ? `Email: ${email}\n` : ''}Dirección / Localidad / Notas: ${address}\n\nDETALLE DE PRODUCTOS:\n${itemsDetail}\n\nTOTAL: ${fmt(subtotalValid)}\n\n${CONFIG.SHIPPING_NOTICE}\n${CONFIG.DELIVERY_NOTICE}\n\n---\nEnviado desde la tienda Iré`
     };
 
     try {
