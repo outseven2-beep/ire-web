@@ -814,11 +814,11 @@
     .form-hint { font-size: 10px; color: var(--fg-muted); margin-top: 4px; }
 
     .modal-footer {
-      padding: 12px 20px 20px;
+      padding: 16px 20px 20px;
       border-top: 1px solid var(--border);
       display: flex;
-      gap: 10px;
-      justify-content: flex-end;
+      gap: 12px;
+      align-items: center;
     }
     .btn {
       padding: 10px 20px;
@@ -832,7 +832,7 @@
     }
     .btn-primary {
       background: var(--accent);
-      color: white;
+      color: #fff;
     }
     .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
     .btn-secondary {
@@ -848,12 +848,39 @@
       position: absolute;
       width: 18px;
       height: 18px;
-      border: 2px solid transparent;
-      border-top-color: currentColor;
+      border: 2px solid rgba(255,255,255,0.35);
+      border-top-color: #fff;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
+    .btn-secondary.btn-loading::after {
+      border-color: rgba(30,77,183,0.2);
+      border-top-color: var(--accent);
+    }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Modal footer buttons: compact, aligned, balanced */
+    .modal-footer .btn {
+      height: 44px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .modal-footer .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: block;
+    }
 
     .toast {
       position: fixed;
@@ -918,9 +945,6 @@
     @media (min-width: 1024px) {
       .products-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
     }
-  
-    .modal-footer .btn { height: auto !important; min-height: 44px; padding: 10px 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-    .modal-footer .btn svg { width: 18px !important; height: 18px !important; flex-shrink: 0; }
 
   </style>
 </head>
@@ -1018,8 +1042,8 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" id="modalCancel">Cancelar</button>
         <button type="button" class="btn btn-primary" id="modalConfirm">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-          Confirmar y enviar
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          <span class="btn-label">Confirmar y enviar</span>
         </button>
       </div>
     </div>
@@ -1342,28 +1366,50 @@
   }
 
   // ============ CHECKOUT SUBMIT ============
-  async function submitOrder(e) {
-    e.preventDefault();
-    const formData = new FormData(checkoutForm);
-    const customerName = formData.get('customerName').trim();
-    const whatsapp = formData.get('whatsapp').trim();
-    const email = formData.get('email').trim();
-    const address = formData.get('address').trim();
+  let isSubmittingOrder = false;
 
-    if (!customerName || !whatsapp || !address) {
-      showToast('Completá todos los campos obligatorios', 'error');
+  function setConfirmLoading(loading) {
+    if (!modalConfirm) return;
+    modalConfirm.disabled = loading;
+    modalConfirm.classList.toggle('btn-loading', loading);
+    // Keep label text in DOM so it's always restorable/visible when not loading
+    const label = modalConfirm.querySelector('.btn-label');
+    if (label) label.textContent = 'Confirmar y enviar';
+  }
+
+  async function submitOrder(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    if (isSubmittingOrder) return;
+
+    const customerName = (document.getElementById('customerName')?.value || '').trim();
+    const whatsapp = (document.getElementById('whatsapp')?.value || '').trim();
+    const email = (document.getElementById('email')?.value || '').trim();
+    const address = (document.getElementById('address')?.value || '').trim();
+
+    // Native-like field validation feedback
+    if (!customerName) {
+      showToast('Completá tu nombre o local.', 'error');
+      document.getElementById('customerName')?.focus();
+      return;
+    }
+    if (!whatsapp) {
+      showToast('Completá tu WhatsApp.', 'error');
+      document.getElementById('whatsapp')?.focus();
+      return;
+    }
+    if (!address) {
+      showToast('Completá la dirección / localidad / notas.', 'error');
+      document.getElementById('address')?.focus();
       return;
     }
 
     const subtotal = getSubtotal();
     if (subtotal < CONFIG.MIN_PURCHASE) {
-      showToast(`El mínimo es ${fmt(CONFIG.MIN_PURCHASE)}`, 'error');
+      showToast(`El mínimo de compra es ${fmt(CONFIG.MIN_PURCHASE)}.`, 'error');
       return;
     }
 
-    modalConfirm.classList.add('btn-loading');
-    modalConfirm.disabled = true;
-
+    // Build validated cart payload from current stock/prices
     const validCart = cart.map(item => {
       const p = allProducts.find(pr => pr.id === item.id);
       if (!p) return null;
@@ -1378,16 +1424,12 @@
       saveCart();
       updateCartUI();
       renderProducts();
-      modalConfirm.classList.remove('btn-loading');
-      modalConfirm.disabled = false;
       return;
     }
 
     const subtotalValid = validCart.reduce((s, i) => s + i.line, 0);
     if (subtotalValid < CONFIG.MIN_PURCHASE) {
-      showToast(`El mínimo es ${fmt(CONFIG.MIN_PURCHASE)}`, 'error');
-      modalConfirm.classList.remove('btn-loading');
-      modalConfirm.disabled = false;
+      showToast(`El mínimo de compra es ${fmt(CONFIG.MIN_PURCHASE)}.`, 'error');
       updateCartUI();
       return;
     }
@@ -1408,18 +1450,61 @@
       message: `NUEVO PEDIDO MAYORISTA IRÉ\n\nCliente: ${customerName}\nWhatsApp: ${whatsapp}\n${email ? `Email: ${email}\n` : ''}Dirección / Localidad / Notas: ${address}\n\nDETALLE DE PRODUCTOS:\n${itemsDetail}\n\nTOTAL: ${fmt(subtotalValid)}\n\n${CONFIG.SHIPPING_NOTICE}\n${CONFIG.DELIVERY_NOTICE}\n\n---\nEnviado desde la tienda Iré`
     };
 
+    isSubmittingOrder = true;
+    setConfirmLoading(true);
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+
     try {
-      const res = await fetch(CONFIG.EMAIL_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
-      if (!res.ok) throw new Error('Error en envío');
-      cart = []; saveCart(); updateCartUI(); renderProducts(); closeModal(); closeCart(); checkoutForm.reset(); showToast('¡Pedido enviado! Te contactaremos por WhatsApp.', 'success');
+      const res = await fetch(CONFIG.EMAIL_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+
+      let data = null;
+      try { data = await res.json(); } catch (_) { /* ignore parse errors */ }
+
+      if (!res.ok || (data && data.success === false || data && data.success === 'false')) {
+        const msg = (data && (data.message || data.error)) || 'No se pudo enviar el pedido.';
+        throw new Error(msg);
+      }
+
+      // Success: clear cart, persist, update UI, close, reset, notify
+      cart = [];
+      saveCart();
+      updateCartUI();
+      renderProducts();
+      closeModal();
+      closeCart();
+      checkoutForm.reset();
+      showToast('Pedido enviado. Llega de 48 a 72 horas a tu domicilio.', 'success');
     } catch (err) {
-      console.error(err); showToast('Error al enviar. Intentá de nuevo o contactanos por WhatsApp.', 'error');
+      console.error('[Iré] Error al enviar pedido:', err);
+      const isTimeout = err && err.name === 'AbortError';
+      const msg = isTimeout
+        ? 'La conexión tardó demasiado. Revisá tu internet e intentá de nuevo.'
+        : 'No se pudo enviar el pedido. Intentá de nuevo o escribinos por WhatsApp.';
+      showToast(msg, 'error');
     } finally {
-      modalConfirm.classList.remove('btn-loading'); modalConfirm.disabled = false;
+      clearTimeout(timeoutId);
+      isSubmittingOrder = false;
+      setConfirmLoading(false);
     }
   }
-  checkoutForm.addEventListener('submit', submitOrder);
-  modalConfirm.addEventListener('click', () => checkoutForm.dispatchEvent(new Event('submit')));
+
+  // Direct click handler (no dependency on dispatchEvent) + form submit fallback
+  if (modalConfirm) {
+    modalConfirm.addEventListener('click', function(e) {
+      e.preventDefault();
+      submitOrder(e);
+    });
+  }
+  if (checkoutForm) {
+    checkoutForm.addEventListener('submit', submitOrder);
+  }
 
   // ============ CATEGORY & SEARCH ============
   function setCategory(cat) {
