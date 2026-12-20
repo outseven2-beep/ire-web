@@ -882,6 +882,49 @@
       display: block;
     }
 
+    /* Fallback de envío: misma estética blanca/azul, botones compactos */
+    .send-fallback {
+      margin: 0 20px 4px;
+      padding: 12px 14px;
+      border: 1px solid var(--accent-light);
+      border-radius: 10px;
+      background: #f7faff;
+    }
+    .send-fallback[hidden] { display: none; }
+    .send-fallback-title {
+      margin: 0 0 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+    .send-fallback-hint {
+      margin: 0 0 10px;
+      font-size: 11px;
+      color: var(--fg-muted);
+    }
+    .send-fallback-actions { display: flex; gap: 10px; }
+    .send-fallback-actions .btn {
+      height: 44px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .send-fallback-actions .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: block;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -1039,6 +1082,20 @@
           </div>
         </form>
       </div>
+      <div class="send-fallback" id="sendFallback" hidden>
+        <p class="send-fallback-title" id="sendFallbackTitle">Pedido abierto en WhatsApp</p>
+        <p class="send-fallback-hint" id="sendFallbackHint">El correo no pudo enviarse. Elegí una opción para completar el envío:</p>
+        <div class="send-fallback-actions">
+          <button type="button" class="btn btn-primary" id="retryWhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.7 9.7 0 0 1-3-.5L3 21l1.7-5.4A8.3 8.3 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/><path d="M8.7 7.9c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .6.5l.8 1.8c.1.3 0 .5-.1.6l-.4.5c-.1.2-.2.3 0 .5a6.8 6.8 0 0 0 2.6 2.3c.3.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.3.2.5.3.5.5 0 .7-.6 1.4-.9 1.5-.4.2-1 .2-1.7-.1a11.2 11.2 0 0 1-4-3.6 10 10 0 0 1-2.1-3.8c-.2-.8.2-1.6.7-2Z"/></svg>
+            <span>Abrir WhatsApp de nuevo</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="sendEmailFallback">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+            <span>Enviar por correo</span>
+          </button>
+        </div>
+      </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" id="modalCancel">Cancelar</button>
         <button type="button" class="btn btn-primary" id="modalConfirm">
@@ -1064,8 +1121,11 @@
     MULTIPLIER: 1.50,
     MIN_PURCHASE: 150000,
     EMAIL_ENDPOINT: 'https://formsubmit.co/ajax/Eloyrmr26@gmail.com',
+    CONTACT_EMAIL: 'Eloyrmr26@gmail.com',
+    WHATSAPP_NUMBER: '5492995688402',
+    EMAIL_TIMEOUT_MS: 12000,
     DELIVERY_NOTICE: 'El pedido llega de 48 a 72 horas a tu domicilio.',
-    SHIPPING_NOTICE: 'El envío queda a cargo del comprador.'
+    SHIPPING_NOTICE: 'Envío: a cargo del comprador'
   };
 
   let allProducts = [];
@@ -1106,6 +1166,11 @@
   const modalCancel = document.getElementById('modalCancel');
   const modalConfirm = document.getElementById('modalConfirm');
   const checkoutForm = document.getElementById('checkoutForm');
+  const sendFallback = document.getElementById('sendFallback');
+  const sendFallbackTitle = document.getElementById('sendFallbackTitle');
+  const sendFallbackHint = document.getElementById('sendFallbackHint');
+  const retryWhatsApp = document.getElementById('retryWhatsApp');
+  const sendEmailFallback = document.getElementById('sendEmailFallback');
   const toast = document.getElementById('toast');
   const toastText = document.getElementById('toastText');
 
@@ -1166,6 +1231,7 @@
 
   // ============ MODAL ============
   function openModal() {
+    hideFallback();
     modalOverlay.classList.add('open');
     modalOverlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -1173,6 +1239,7 @@
     if (nameInput) nameInput.focus();
   }
   function closeModal() {
+    hideFallback();
     modalOverlay.classList.remove('open');
     modalOverlay.setAttribute('aria-hidden', 'true');
     if (cartOverlay.classList.contains('open')) {
@@ -1365,16 +1432,83 @@
     });
   }
 
-  // ============ CHECKOUT SUBMIT ============
+  // ============ CHECKOUT SUBMIT (doble canal: WhatsApp + Email) ============
   let isSubmittingOrder = false;
+  let currentOrderText = '';
+  let currentOrderSubject = '';
 
   function setConfirmLoading(loading) {
     if (!modalConfirm) return;
     modalConfirm.disabled = loading;
     modalConfirm.classList.toggle('btn-loading', loading);
-    // Keep label text in DOM so it's always restorable/visible when not loading
     const label = modalConfirm.querySelector('.btn-label');
     if (label) label.textContent = 'Confirmar y enviar';
+  }
+
+  function buildOrderText(items, total, customerName, whatsapp, email, address) {
+    const lines = [
+      'NUEVO PEDIDO MAYORISTA IRÉ',
+      '',
+      `Nombre/local: ${customerName}`,
+      `WhatsApp: ${whatsapp}`
+    ];
+    if (email) lines.push(`Email: ${email}`);
+    lines.push(`Dirección/localidad/notas: ${address}`);
+    lines.push('');
+    lines.push('DETALLE DE PRODUCTOS:');
+    items.forEach(i => lines.push(`• ${i.qty} x ${i.name} — ${fmt(i.unit)} c/u = ${fmt(i.line)}`));
+    lines.push('');
+    lines.push(`Total: ${fmt(total)}`);
+    lines.push(CONFIG.SHIPPING_NOTICE);
+    lines.push(CONFIG.DELIVERY_NOTICE);
+    lines.push('');
+    lines.push('---');
+    lines.push('Enviado desde la tienda Iré');
+    return lines.join('\n');
+  }
+
+  function buildWhatsAppUrl(text) {
+    return `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  }
+
+  function buildMailtoUrl(text, subject) {
+    return `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  }
+
+  function openWhatsApp(forceNavigate) {
+    const url = buildWhatsAppUrl(currentOrderText);
+    if (forceNavigate) {
+      window.location.href = url;
+      return true;
+    }
+    try {
+      const win = window.open(url, '_blank');
+      if (!win) return false;
+      try { win.opener = null; } catch (_) {}
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function hideFallback() {
+    if (sendFallback) sendFallback.hidden = true;
+  }
+
+  function showFallback(whatsappOpened, reason) {
+    if (!sendFallback) return;
+    if (sendFallbackTitle) {
+      sendFallbackTitle.textContent = whatsappOpened
+        ? 'Pedido abierto en WhatsApp'
+        : 'No se pudo abrir WhatsApp automáticamente';
+    }
+    if (sendFallbackHint) {
+      sendFallbackHint.textContent = whatsappOpened
+        ? `El correo no pudo enviarse (${reason}). Elegí una opción para completar el envío:`
+        : `El correo tampoco pudo enviarse (${reason}). Elegí una opción para enviar el pedido:`;
+    }
+    sendFallback.hidden = false;
+    try { sendFallback.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
   }
 
   async function submitOrder(e) {
@@ -1386,7 +1520,6 @@
     const email = (document.getElementById('email')?.value || '').trim();
     const address = (document.getElementById('address')?.value || '').trim();
 
-    // Native-like field validation feedback
     if (!customerName) {
       showToast('Completá tu nombre o local.', 'error');
       document.getElementById('customerName')?.focus();
@@ -1409,7 +1542,6 @@
       return;
     }
 
-    // Build validated cart payload from current stock/prices
     const validCart = cart.map(item => {
       const p = allProducts.find(pr => pr.id === item.id);
       if (!p) return null;
@@ -1434,10 +1566,16 @@
       return;
     }
 
-    const itemsDetail = validCart.map(i => `${i.name} x${i.qty} - ${fmt(i.unit)} c/u = ${fmt(i.line)}`).join('\n');
+    const itemsDetail = validCart.map(i => `${i.qty} x ${i.name} — ${fmt(i.unit)} c/u = ${fmt(i.line)}`).join('\n');
+    const orderSubject = `Nuevo pedido Iré - ${customerName}`;
+    const orderText = buildOrderText(validCart, subtotalValid, customerName, whatsapp, email, address);
+
+    currentOrderText = orderText;
+    currentOrderSubject = orderSubject;
+    hideFallback();
 
     const payload = {
-      _subject: `Nuevo pedido Iré - ${customerName}`,
+      _subject: orderSubject,
       _template: 'table',
       nombre_o_local: customerName,
       whatsapp: whatsapp,
@@ -1447,14 +1585,18 @@
       total: fmt(subtotalValid),
       envio: CONFIG.SHIPPING_NOTICE,
       entrega: CONFIG.DELIVERY_NOTICE,
-      message: `NUEVO PEDIDO MAYORISTA IRÉ\n\nCliente: ${customerName}\nWhatsApp: ${whatsapp}\n${email ? `Email: ${email}\n` : ''}Dirección / Localidad / Notas: ${address}\n\nDETALLE DE PRODUCTOS:\n${itemsDetail}\n\nTOTAL: ${fmt(subtotalValid)}\n\n${CONFIG.SHIPPING_NOTICE}\n${CONFIG.DELIVERY_NOTICE}\n\n---\nEnviado desde la tienda Iré`
+      message: orderText
     };
 
     isSubmittingOrder = true;
     setConfirmLoading(true);
 
+    // Canal 1: WhatsApp se abre de inmediato (dentro del gesto del usuario).
+    const whatsappOpened = openWhatsApp(false);
+
+    // Canal 2: email con timeout para nunca quedar colgado.
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 15000);
+    const timeoutId = setTimeout(() => controller.abort(), CONFIG.EMAIL_TIMEOUT_MS);
 
     try {
       const res = await fetch(CONFIG.EMAIL_ENDPOINT, {
@@ -1467,12 +1609,11 @@
       let data = null;
       try { data = await res.json(); } catch (_) { /* ignore parse errors */ }
 
-      if (!res.ok || (data && data.success === false || data && data.success === 'false')) {
+      if (!res.ok || (data && (data.success === false || data.success === 'false'))) {
         const msg = (data && (data.message || data.error)) || 'No se pudo enviar el pedido.';
         throw new Error(msg);
       }
 
-      // Success: clear cart, persist, update UI, close, reset, notify
       cart = [];
       saveCart();
       updateCartUI();
@@ -1480,14 +1621,19 @@
       closeModal();
       closeCart();
       checkoutForm.reset();
-      showToast('Pedido enviado. Llega de 48 a 72 horas a tu domicilio.', 'success');
+      hideFallback();
+      showToast('Pedido enviado por email y WhatsApp. Llega de 48 a 72 horas a tu domicilio.', 'success');
     } catch (err) {
-      console.error('[Iré] Error al enviar pedido:', err);
+      console.error('[Iré] Error al enviar pedido por email:', err);
       const isTimeout = err && err.name === 'AbortError';
-      const msg = isTimeout
-        ? 'La conexión tardó demasiado. Revisá tu internet e intentá de nuevo.'
-        : 'No se pudo enviar el pedido. Intentá de nuevo o escribinos por WhatsApp.';
-      showToast(msg, 'error');
+      const reason = isTimeout ? 'sin respuesta en 12 segundos' : 'error de conexión';
+      showFallback(whatsappOpened, reason);
+      showToast(
+        whatsappOpened
+          ? 'Pedido abierto en WhatsApp. Elegí cómo completar el envío en el modal.'
+          : 'Elegí cómo enviar el pedido en el modal (WhatsApp o correo).',
+        'success'
+      );
     } finally {
       clearTimeout(timeoutId);
       isSubmittingOrder = false;
@@ -1495,7 +1641,7 @@
     }
   }
 
-  // Direct click handler (no dependency on dispatchEvent) + form submit fallback
+  // Clic directo (sin dispatchEvent) + submit del form como respaldo
   if (modalConfirm) {
     modalConfirm.addEventListener('click', function(e) {
       e.preventDefault();
@@ -1504,6 +1650,20 @@
   }
   if (checkoutForm) {
     checkoutForm.addEventListener('submit', submitOrder);
+  }
+
+  // Opciones visibles cuando el email falla pero el pedido ya salió por WhatsApp
+  if (retryWhatsApp) {
+    retryWhatsApp.addEventListener('click', () => {
+      if (!openWhatsApp(false)) window.location.href = buildWhatsAppUrl(currentOrderText);
+      showToast('Abriendo WhatsApp con el resumen del pedido.', 'success');
+    });
+  }
+  if (sendEmailFallback) {
+    sendEmailFallback.addEventListener('click', () => {
+      window.location.href = buildMailtoUrl(currentOrderText, currentOrderSubject);
+      showToast(`Abrí tu correo para enviar el pedido a ${CONFIG.CONTACT_EMAIL}.`, 'success');
+    });
   }
 
   // ============ CATEGORY & SEARCH ============
