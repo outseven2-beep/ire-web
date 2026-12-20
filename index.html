@@ -527,7 +527,7 @@
       transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
       box-shadow: var(--shadow-lg);
     }
-    .cart-overlay.open ~ .cart-sidebar { transform: translateX(0); }
+    .cart-overlay.open ~ .cart-sidebar, .cart-overlay.open ~ .cart-sidebar, .cart-overlay.open .cart-sidebar, .cart-sidebar.open, .cart-sidebar.open { transform: translateX(0); }
 
     .cart-header {
       padding: 16px 20px;
@@ -1123,14 +1123,14 @@
 
   // ============ CART OPEN/CLOSE ============
   function openCart() {
-    cartOverlay.classList.add('open');
+    cartOverlay.classList.add('open'); cartSidebar?.classList.add('open');
     cartOverlay.setAttribute('aria-hidden', 'false');
     cartTrigger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
     updateCartUI();
   }
   function closeCart() {
-    cartOverlay.classList.remove('open');
+    cartOverlay.classList.remove('open'); cartSidebar?.classList.remove('open');
     cartOverlay.setAttribute('aria-hidden', 'true');
     cartTrigger.setAttribute('aria-expanded', 'false');
     if (!modalOverlay.classList.contains('open')) document.body.style.overflow = '';
